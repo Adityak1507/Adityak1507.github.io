@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aditya Kakade — AI Engineer</title>
+  <meta name="description" content="Aditya Kakade — AI and backend engineer building production LLM systems: RAG pipelines, tool-using agents, evals, and inference infrastructure.">
+  <meta name="author" content="Aditya Kakade">
+  <meta property="og:title" content="Aditya Kakade — AI Engineer">
+  <meta property="og:description" content="Production LLM systems: RAG, agents, evals, and inference infrastructure.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1b3d93">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Ambient background: drifting livery glows, telemetry dot grid, speed streaks, cursor glow, grain -->
+  <div class="bg-fx" id="bgFx" aria-hidden="true">
+    <div class="blobs"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+    <div class="dot-grid"></div>
+    <div class="streaks"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="cursor-glow"></div>
+    <div class="grain"></div>
+  </div>
+  <!-- Reusable F1 car -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="car" viewBox="0 0 64 20">
+      <rect x="1" y="3" width="4" height="9" rx="1" fill="#1d1d1f"/>
+      <path d="M4 13 L4 9 L14 9 L20 6 L30 6 L33 3 L38 3 L40 7 L52 9 L62 11 L63 13 Z" fill="currentColor"/>
+      <path d="M30 6 L33 3 L38 3 L40 7 L37 9 L28 9 Z" fill="#fff" stroke="#151515" stroke-width="0.5"/>
+      <rect x="56" y="12" width="7" height="2" fill="#1d1d1f"/>
+      <circle cx="13" cy="14.5" r="4.5" fill="#1d1d1f"/><circle cx="13" cy="14.5" r="1.6" fill="#9a9a9f"/>
+      <circle cx="49" cy="14.5" r="4.5" fill="#1d1d1f"/><circle cx="49" cy="14.5" r="1.6" fill="#9a9a9f"/>
+    </symbol>
+  </svg>
+
+  <!-- Scroll progress as a race to the flag -->
+  <div class="race-progress" aria-hidden="true">
+    <div class="rp-line"></div>
+    <svg class="rp-car"><use href="#car"/></svg>
+    <span class="rp-flag"></span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <nav class="nav-inner" aria-label="Primary">
+      <a href="#top" class="brand" aria-label="Home">AK</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#pitwall">Pit Wall</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="pill pill-sm" href="assets/Aditya_Kakade_Resume.pdf" download>Résumé</a>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="lights reveal" id="lights" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="eyebrow reveal">AI Engineer · Backend · Formula 1 fan</p>
+        <h1 class="hero-title reveal" aria-label="Aditya Kakade."><span id="typeTitle" aria-hidden="true">Aditya Kakade.</span></h1>
+        <p class="hero-sub reveal">
+          Building production LLM systems:
+          <span class="rotator" aria-hidden="true"><span id="rotWord">RAG pipelines.</span><span class="caret"></span></span><span class="sr-only">RAG pipelines, AI agents, LLM evals, inference gateways and FastAPI backends</span>
+        </p>
+        <p class="hero-copy reveal">
+          Python and FastAPI systems with embeddings, vector databases and tool‑using agents —
+          tuned like a race car: measured, iterated, and judged on the data.
+        </p>
+        <div class="hero-ctas reveal">
+          <a class="pill" href="#projects">See the work</a>
+          <a class="link-arrow" href="#pitwall">Visit the pit wall</a>
+        </div>
+      </div>
+
+      <!-- Broadcast-style live race (simulated): track map, team-coloured cars, timing tower -->
+      <div class="stream" id="stream" aria-hidden="true">
+        <div class="stream-top">
+          <span class="live-badge"><i></i>LIVE</span>
+          <span class="stream-title">Portfolio Grand Prix · Race</span>
+          <span class="lt-lap" id="lapCount">LAP 1/57</span>
+        </div>
+
+        <div class="map-stage" id="mapStage">
+          <svg class="race-map" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet">
+            <path class="track-outline" d="M200 470 L820 470 C900 470 960 430 980 380 C1000 330 1060 320 1060 260 C1060 190 990 170 930 200 L760 290 C720 310 680 290 690 250 L720 160 C735 110 700 80 650 90 L330 150 C260 165 220 210 210 270 L180 400 C170 440 180 470 200 470 Z"/>
+            <path class="track-surface" d="M200 470 L820 470 C900 470 960 430 980 380 C1000 330 1060 320 1060 260 C1060 190 990 170 930 200 L760 290 C720 310 680 290 690 250 L720 160 C735 110 700 80 650 90 L330 150 C260 165 220 210 210 270 L180 400 C170 440 180 470 200 470 Z"/>
+            <path class="track-line" id="trackPath" d="M200 470 L820 470 C900 470 960 430 980 380 C1000 330 1060 320 1060 260 C1060 190 990 170 930 200 L760 290 C720 310 680 290 690 250 L720 160 C735 110 700 80 650 90 L330 150 C260 165 220 210 210 270 L180 400 C170 440 180 470 200 470 Z"/>
+            <g id="startLine"></g>
+            <g id="cars"></g>
+          </svg>
+        </div>
+
+        <div class="live-tower" id="liveTower">
+          <div class="lt-head"><span>Pos</span><span>Interval</span></div>
+          <ol class="lt-rows" id="ltRows"></ol>
+        </div>
+
+        <div class="fl-banner" id="flBanner"></div>
+        <p class="stream-note">Simulated race · not live timing data</p>
+      </div>
+    </section>
+
+    <!-- Highlights: timing tower -->
+    <section class="section alt" id="highlights">
+      <div class="container">
+        <p class="eyebrow reveal center">Timing tower</p>
+        <h2 class="section-title reveal center">Measured, not guessed.</h2>
+        <p class="section-lead reveal center">Every system ships with a number.</p>
+
+        <ol class="tower">
+          <li class="tower-row reveal" data-sector="purple">
+            <span class="pos">P1</span><span class="team">MedRAG</span>
+            <span class="what">Top‑1 retrieval accuracy · PubMedQA</span>
+            <span class="time"><span data-count="98.0" data-decimals="1">0</span>%</span>
+          </li>
+          <li class="tower-row reveal" data-sector="green">
+            <span class="pos">P2</span><span class="team">Strategy Agent</span>
+            <span class="what">Eval pass rate · gpt‑oss‑120b, 39 cases</span>
+            <span class="time"><span data-count="92">0</span>%</span>
+          </li>
+          <li class="tower-row reveal" data-sector="green">
+            <span class="pos">P3</span><span class="team">Backtester</span>
+            <span class="what">Parameter combinations in under 1s · Numba</span>
+            <span class="time"><span data-count="25000" data-sep="true">0</span></span>
+          </li>
+          <li class="tower-row reveal" data-sector="yellow">
+            <span class="pos">P4</span><span class="team">User Hub</span>
+            <span class="what">Products made reachable across client tenants</span>
+            <span class="time"><span data-count="100">0</span>+</span>
+          </li>
+          <li class="tower-row reveal" data-sector="yellow">
+            <span class="pos">P5</span><span class="team">User Hub</span>
+            <span class="what">Less manual configuration time</span>
+            <span class="time"><span data-count="40">0</span>%</span>
+          </li>
+          <li class="tower-row reveal" data-sector="yellow">
+            <span class="pos">P6</span><span class="team">ITIS</span>
+            <span class="what">Faster issue resolution</span>
+            <span class="time"><span data-count="35">0</span>%</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <p class="eyebrow reveal"><span class="sector s1">S1</span> Experience</p>
+        <h2 class="section-title reveal">Zycus Infotech.</h2>
+        <p class="section-lead reveal">AI Engineer Intern · Mumbai, India · Jun 2026 – Present</p>
+
+        <div class="bento">
+          <article class="tile tile-wide reveal spotlight">
+            <span class="tile-tag">Access gateway</span>
+            <h3>User Hub</h3>
+            <p>Internal access gateway giving employees secure access to 100+ products across client tenants. User, client and project mappings grant access automatically.</p>
+            <div class="tile-metric"><span data-count="40">0</span>%<em>less manual configuration time</em></div>
+            <ul class="chips"><li>Python</li><li>FastAPI</li><li>OAuth 2.0</li></ul>
+          </article>
+
+          <article class="tile reveal spotlight">
+            <span class="tile-tag">Teams chatbot</span>
+            <h3>Zyra</h3>
+            <p>IT self‑service chatbot in Microsoft Teams automating 8 Microsoft 365 admin workflows — mailboxes, distribution lists, and end‑to‑end onboarding and offboarding.</p>
+            <ul class="chips"><li>Copilot Studio</li><li>Power Automate</li><li>Entra ID</li></ul>
+          </article>
+
+          <article class="tile reveal spotlight">
+            <span class="tile-tag">AI agent</span>
+            <h3>Natural‑language query layer</h3>
+            <p>A LangGraph agent with MCP tools and structured prompts over tenant, product and workforce services, replacing manual navigation across internal systems.</p>
+            <ul class="chips"><li>LangGraph</li><li>MCP</li><li>Prompt engineering</li></ul>
+          </article>
+
+          <article class="tile tile-wide reveal spotlight">
+            <span class="tile-tag">Issue resolution</span>
+            <h3>ITIS</h3>
+            <p>FastAPI backend and Docker deployment for an internal issue‑resolution portal, automating ticket routing.</p>
+            <div class="tile-metric"><span data-count="35">0</span>%<em>faster resolution</em></div>
+            <ul class="chips"><li>FastAPI</li><li>Docker</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section alt" id="projects">
+      <div class="container">
+        <p class="eyebrow reveal"><span class="sector s2">S2</span> Projects</p>
+        <h2 class="section-title reveal">Built end to end.</h2>
+        <p class="section-lead reveal">Agents, retrieval and inference infrastructure — each with its own evaluation.</p>
+
+        <div class="filters reveal" role="tablist" aria-label="Filter projects">
+          <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter" data-filter="agents" role="tab" aria-selected="false">Agents</button>
+          <button class="filter" data-filter="rag" role="tab" aria-selected="false">RAG</button>
+          <button class="filter" data-filter="infra" role="tab" aria-selected="false">Backend &amp; Infra</button>
+        </div>
+
+        <div class="projects">
+          <article class="project reveal spotlight" data-tags="agents infra">
+            <div class="project-head">
+              <span class="tile-tag">LLM agent · Evals</span>
+              <h3>LLM Strategy Agent with Eval Harness</h3>
+              <p class="project-sum">A tool‑using agent that turns plain‑English trading ideas into strategy code — with a hidden‑data eval harness and a fast backtesting engine underneath.</p>
+            </div>
+            <div class="project-metrics">
+              <div><strong><span data-count="92">0</span>%</strong><span>gpt‑oss‑120b pass rate</span></div>
+              <div><strong><span data-count="39">0</span></strong><span>eval cases</span></div>
+              <div><strong>&lt;1s</strong><span>25k param combos</span></div>
+            </div>
+            <details class="project-more">
+              <summary>Details</summary>
+              <ul>
+                <li>Iteratively engineered prompts, static checks, a subprocess sandbox, a decline tool for impossible requests, and rate‑limit‑aware failover across providers.</li>
+                <li>Eval harness grades code on hidden data against reference implementations and detects look‑ahead by perturbing future bars; gpt‑oss‑120b passed 92% vs. 28% for local Qwen2.5‑Coder 7B.</li>
+                <li>Event‑driven backtesting engine with a Numba fast path and GitHub Actions CI that verifies the eval grader.</li>
+              </ul>
+            </details>
+            <div class="project-foot">
+              <ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>Numba</li><li>Ollama</li></ul>
+              <a class="link-arrow" href="https://github.com/Adityak1507/BacktestingEngine" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project reveal spotlight" data-tags="rag">
+            <div class="project-head">
+              <span class="tile-tag">RAG · Healthcare</span>
+              <h3>MedRAG — Medical Document QA</h3>
+              <p class="project-sum">Full‑stack RAG that answers medical questions grounded only in uploaded PDF, DOCX and TXT files, with streamed answers and cited sources.</p>
+            </div>
+            <div class="project-metrics">
+              <div><strong><span data-count="98.0" data-decimals="1">0</span>%</strong><span>top‑1 retrieval</span></div>
+              <div><strong><span data-count="76.9" data-decimals="1">0</span>%</strong><span>expert agreement (human 78%)</span></div>
+              <div><strong><span data-count="1.5" data-decimals="1">0</span>s</strong><span>median latency</span></div>
+            </div>
+            <details class="project-more">
+              <summary>Details</summary>
+              <ul>
+                <li>Document preprocessing and chunking, pgvector (HNSW) search, and Tesseract OCR.</li>
+                <li>Evaluated on PubMedQA (1,000 expert‑labelled questions): 98.0% top‑1 and 99.4% top‑4 retrieval accuracy.</li>
+                <li>Gemini‑to‑Groq LLM fallback chain and a tuned similarity cutoff that rejects off‑topic queries before any LLM call, wrongly refusing only 2 of 900 valid questions.</li>
+              </ul>
+            </details>
+            <div class="project-foot">
+              <ul class="chips"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>pgvector</li><li>React</li><li>Docker</li></ul>
+              <a class="link-arrow" href="https://github.com/Adityak1507/MedRAG" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project reveal spotlight" data-tags="infra">
+            <div class="project-head">
+              <span class="tile-tag">Thesis · In progress</span>
+              <h3>Adaptive LLM Inference Gateway</h3>
+              <p class="project-sum">An OpenAI‑compatible gateway for adaptive cost‑quality‑latency routing across open‑weight LLM fleets. <a href="#pitwall">Race a request through it ›</a></p>
+            </div>
+            <div class="project-metrics">
+              <div><strong>2‑tier</strong><span>exact + semantic cache</span></div>
+              <div><strong>SHA‑256</strong><span>Redis exact match</span></div>
+              <div><strong>LinUCB</strong><span>router (in progress)</span></div>
+            </div>
+            <details class="project-more">
+              <summary>Details</summary>
+              <ul>
+                <li>Request normalization so equivalent requests share one cache key.</li>
+                <li>Semantic cache with BGE‑small embeddings and FAISS, with similarity scores calibrated into hit probabilities via isotonic regression.</li>
+                <li>In progress: vLLM‑served Qwen2.5/Llama replicas, a GPU‑time cost model, circuit breakers, and a LinUCB router.</li>
+              </ul>
+            </details>
+            <div class="project-foot">
+              <ul class="chips"><li>Python</li><li>FastAPI</li><li>Redis</li><li>FAISS</li><li>Docker</li></ul>
+              <a class="link-arrow" href="https://github.com/Adityak1507/adaptive-gateway" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pit wall: interactive backend x AI -->
+    <section class="section" id="pitwall">
+      <div class="container">
+        <p class="eyebrow reveal"><span class="sector s3">S3</span> Pit wall</p>
+        <h2 class="section-title reveal">Race your request.</h2>
+        <p class="section-lead reveal">A playable sketch of my Adaptive LLM Inference Gateway. Every request is a car — cache hits take the pit‑lane shortcut, misses run the full lap through a model.</p>
+
+        <div class="race reveal" id="race">
+          <div class="race-top">
+            <div class="race-buttons">
+              <button class="pill" id="sendOne">Send request</button>
+              <button class="pill pill-ghost" id="sendBurst">Send burst ×5</button>
+            </div>
+            <div class="race-stats">
+              <div><strong id="statReq">0</strong><span>requests</span></div>
+              <div><strong id="statHit">0%</strong><span>cache hit rate</span></div>
+            </div>
+          </div>
+
+          <div class="race-body">
+            <div class="lanes">
+              <div class="lane" data-lane="exact">
+                <div class="lane-label"><strong>Exact cache</strong><span>Redis · SHA‑256 key</span></div>
+                <div class="lane-track"><span class="finish"></span></div>
+              </div>
+              <div class="lane" data-lane="semantic">
+                <div class="lane-label"><strong>Semantic cache</strong><span>FAISS · BGE‑small</span></div>
+                <div class="lane-track"><span class="finish"></span></div>
+              </div>
+              <div class="lane" data-lane="full">
+                <div class="lane-label"><strong>Full inference</strong><span>Router → LLM replica</span></div>
+                <div class="lane-track"><span class="finish"></span></div>
+              </div>
+            </div>
+
+            <div class="board">
+              <div class="board-head"><span>Timing</span><span>sim</span></div>
+              <ol id="board"><li class="board-empty">Waiting for lights out…</li></ol>
+            </div>
+          </div>
+          <p class="race-note">Simulated latencies for illustration only — not benchmark results.</p>
+        </div>
+
+        <!-- Terminal -->
+        <div class="terminal reveal" id="terminal">
+          <div class="term-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="term-title">aditya@pitwall: ~</span>
+          </div>
+          <div class="term-out" id="termOut" aria-live="polite"></div>
+          <form class="term-in" id="termForm" autocomplete="off">
+            <label for="termInput" class="prompt">$</label>
+            <input id="termInput" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command">
+          </form>
+          <div class="term-chips">
+            <button data-cmd="help">help</button>
+            <button data-cmd="whoami">whoami</button>
+            <button data-cmd="projects">projects</button>
+            <button data-cmd="curl api/aditya">curl api/aditya</button>
+            <button data-cmd="f1">f1</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section alt" id="skills">
+      <div class="container">
+        <p class="eyebrow reveal">Garage</p>
+        <h2 class="section-title reveal">The toolkit.</h2>
+      </div>
+
+      <div class="sphere-wrap reveal">
+        <div class="sphere" id="sphere" aria-hidden="true"></div>
+        <p class="sphere-hint">Drag to spin</p>
+      </div>
+
+      <div class="container">
+        <div class="skills">
+          <div class="skill-group reveal"><h3>Languages</h3><ul class="chips"><li>Python</li><li>SQL</li><li>C++</li><li>TypeScript</li></ul></div>
+          <div class="skill-group reveal"><h3>AI/ML &amp; LLM</h3><ul class="chips"><li>LangChain</li><li>LangGraph</li><li>sentence‑transformers</li><li>Ollama</li><li>MCP</li><li>OpenAI</li><li>Anthropic</li><li>Gemini</li><li>Groq</li></ul></div>
+          <div class="skill-group reveal"><h3>Generative AI &amp; NLP</h3><ul class="chips"><li>Prompt engineering</li><li>RAG</li><li>Embeddings</li><li>Vector databases</li><li>NLP</li><li>AI agents</li><li>LLM evaluation</li><li>Semantic caching</li><li>LLM routing &amp; fallback</li></ul></div>
+          <div class="skill-group reveal"><h3>Microsoft 365 &amp; Automation</h3><ul class="chips"><li>Copilot Studio</li><li>Power Automate</li><li>Microsoft Teams</li><li>Entra ID</li><li>Exchange admin</li></ul></div>
+          <div class="skill-group reveal"><h3>Backend &amp; Frameworks</h3><ul class="chips"><li>FastAPI</li><li>REST APIs</li><li>asyncio</li><li>Pydantic</li><li>SQLAlchemy</li><li>Pandas</li><li>Numba</li><li>React</li><li>pytest</li></ul></div>
+          <div class="skill-group reveal"><h3>Databases &amp; Infrastructure</h3><ul class="chips"><li>PostgreSQL (pgvector)</li><li>Redis</li><li>ChromaDB</li><li>FAISS</li><li>Docker</li><li>AWS S3</li><li>Git</li><li>GitHub Actions</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education">
+      <div class="container narrow center">
+        <p class="eyebrow reveal">Education</p>
+        <h2 class="section-title reveal">Vellore Institute of Technology, Bhopal.</h2>
+        <p class="section-lead reveal">Integrated M.Tech in Artificial Intelligence · 2022 – 2027 (Expected) · CGPA 7.76</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact alt" id="contact">
+      <div class="checker" aria-hidden="true"></div>
+      <div class="container narrow center">
+        <p class="eyebrow reveal">Box, box.</p>
+        <h2 class="contact-title reveal">Let’s build<br><span class="accent-text">something fast.</span></h2>
+        <p class="section-lead reveal">Open to AI engineering and backend roles.</p>
+        <div class="contact-actions reveal">
+          <a class="pill" href="mailto:adityaakakade@gmail.com">Email me</a>
+          <button class="pill pill-ghost" id="copyEmail" data-email="adityaakakade@gmail.com">Copy email</button>
+        </div>
+        <ul class="socials reveal">
+          <li><a href="https://linkedin.com/in/adityaakakade" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/Adityak1507" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="assets/Aditya_Kakade_Resume.pdf" download>Résumé (PDF)</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Aditya Kakade · Lights out and away we go.</p>
+      <a href="#top" class="link-arrow">Back to grid</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/race-live.js" defer></script>
+</body>
+</html>
