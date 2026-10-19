@@ -456,6 +456,7 @@
       ['key', 'email    '], 'adityaakakade@gmail.com',
       '\n', ['key', 'linkedin '], 'linkedin.com/in/adityaakakade',
       '\n', ['key', 'github   '], 'github.com/Adityak1507',
+      '\n', ['key', 'leetcode '], 'leetcode.com/u/m4chine07',
     ],
     resume: () => {
       const a = document.createElement('a');
