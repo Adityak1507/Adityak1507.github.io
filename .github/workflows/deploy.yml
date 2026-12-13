@@ -33,7 +33,7 @@ jobs:
             exit 1
           fi
           mkdir -p _site
-          cp *.html .nojekyll _site/
+          cp index.html .nojekyll _site/
           cp -r assets _site/
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:PHOTOS_KEY -in photos.enc | tar -xz -C _site
           test -f _site/img/me-bike-s.webp
