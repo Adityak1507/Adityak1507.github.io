@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Aditya Kakade</title>
+<meta name="description" content="An adaptive LLM inference gateway, an LLM strategy agent with an evaluation harness, and MedRAG, a medical document QA system.">
+<meta name="author" content="Aditya Kakade">
+<link rel="canonical" href="https://adityak1507.github.io/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adityak1507.github.io/projects.html">
+<meta property="og:title" content="Projects | Aditya Kakade">
+<meta property="og:description" content="An adaptive LLM inference gateway, an LLM strategy agent with an evaluation harness, and MedRAG, a medical document QA system.">
+<meta property="og:image" content="https://adityak1507.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f1e4">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/special-elite-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<header class="nav">
+  <a class="me" href="index.html">Aditya Kakade</a>
+  <nav aria-label="Pages">
+    <a href="experience.html">Experience</a><a href="projects.html" aria-current="page">Projects<i class="pin" aria-hidden="true"></i></a><a href="research.html">Research</a><a href="memory-lane.html">Memory lane</a><a href="contact.html">Contact</a><a class="cv" href="assets/Aditya_Kakade_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+  </nav>
+</header>
+<main>
+<section class="band pagehead">
+  <div class="wrap">
+    <h1 data-type>Projects</h1>
+    <p class="lede">Three things I built to understand how LLM systems behave in production: what they cost, how well they answer and where they break.</p>
+    <nav class="jump" aria-label="Projects on this page"><a href="#gateway">Inference gateway</a><a href="#agent">Strategy agent</a><a href="#medrag">MedRAG</a></nav>
+  </div>
+</section>
+<section class="band" id="projects">
+  <div class="wrap">
+
+    <article class="proj" id="gateway">
+      <div>
+        <h3>Adaptive LLM Inference Gateway</h3>
+        <p class="meta">Aug 2026 to Oct 2026</p>
+        <p class="what">An OpenAI-compatible FastAPI gateway that routes each request across open-weight LLMs by cost, quality and latency.</p>
+        <ul>
+          <li>Two-tier caching: a Redis exact-match cache keyed on SHA-256, then a FAISS semantic cache using BGE-small embeddings with calibrated hit probabilities.</li>
+          <li>A LinUCB contextual-bandit router across vLLM replicas, with circuit breakers and GPU-time cost modeling.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>Redis</span><span>FAISS</span><span>vLLM</span><span>Docker</span></div>
+        <a class="gh" href="https://github.com/Adityak1507/adaptive-gateway" target="_blank" rel="noopener">Code on GitHub</a>
+      </div>
+      <div class="panel" id="demo">
+        <p class="pt">Send a request through the gateway</p>
+        <div class="ctl" role="group" aria-label="Type of request">
+          <button class="chip" type="button" data-sc="repeat" aria-pressed="false">Repeated prompt</button>
+          <button class="chip" type="button" data-sc="para" aria-pressed="true">Reworded prompt</button>
+          <button class="chip" type="button" data-sc="easy" aria-pressed="false">New, simple prompt</button>
+          <button class="chip" type="button" data-sc="hard" aria-pressed="false">New, hard prompt</button>
+        </div>
+        <label class="tog"><input type="checkbox" id="down"> Large replica is failing</label>
+        <ol class="flow">
+          <li data-s="req"><b>Request</b><span>OpenAI-style API</span><em></em></li>
+          <li data-s="exact"><b>Exact cache</b><span>Redis, SHA&#8209;256</span><em></em></li>
+          <li data-s="sem"><b>Semantic cache</b><span>FAISS, BGE&#8209;small</span><em></em></li>
+          <li data-s="router"><b>Router</b><span>LinUCB bandit</span><em></em></li>
+          <li class="reps"><div data-s="small"><b>Small model</b><em></em></div><div data-s="med"><b>Medium model</b><em></em></div><div data-s="large"><b>Large model</b><em></em></div></li>
+        </ol>
+        <div class="log" id="log" aria-live="polite"></div>
+        <p class="pn">A simplified walk-through of the routing logic, not live traffic.</p>
+      </div>
+    </article>
+
+    <article class="proj" id="agent">
+      <div>
+        <h3>LLM Strategy Agent with Evaluation Harness</h3>
+        <p class="meta">Jun 2026 to Aug 2026</p>
+        <p class="what">A sandboxed LLM agent that turns plain-English trading ideas into strategy code, with static checks and failover between models.</p>
+        <ul>
+          <li>A 39-case evaluation harness with hidden test data and look-ahead bias detection, used to benchmark open-weight models.</li>
+          <li>A Numba backtester that runs 25,000 parameter combinations in under a second, with CI on GitHub Actions.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>Numba</span><span>Ollama</span><span>GitHub Actions</span></div>
+        <a class="gh" href="https://github.com/Adityak1507/BacktestingEngine" target="_blank" rel="noopener">Code on GitHub</a>
+      </div>
+      <div class="panel">
+        <p class="pt">Share of the 39 evaluation cases passed</p>
+        <div class="bars">
+          <div class="bar top"><span class="bl">gpt-oss-120b</span><span class="tr"><i style="width:92%"></i></span><b>92%</b></div>
+          <div class="bar"><span class="bl">Qwen2.5-Coder 7B</span><span class="tr"><i style="width:28%"></i></span><b>28%</b></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="medrag">
+      <div>
+        <h3>MedRAG: Medical Document QA</h3>
+        <p class="meta">Dec 2025 to Feb 2026</p>
+        <p class="what">A Dockerized full-stack RAG app that streams cited answers over uploaded PDF, DOCX and TXT files, with PostgreSQL pgvector (HNSW) retrieval and Tesseract OCR.</p>
+        <ul>
+          <li>A tuned similarity cutoff blocks off-topic questions before any LLM call. Only 2 of 900 valid questions were refused.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>LangChain</span><span>React</span><span>Docker</span></div>
+        <a class="gh" href="https://github.com/Adityak1507/MedRAG" target="_blank" rel="noopener">Code on GitHub</a>
+      </div>
+      <div class="panel">
+        <p class="pt">Results on PubMedQA (1,000 questions)</p>
+        <div class="figs">
+          <p>98.0%<small>top-1 retrieval accuracy</small></p>
+          <p>76.9%<small>agreement with expert answers</small></p>
+          <p>1.5 s<small>median (p50) latency</small></p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="next" aria-label="Next page">
+  <a class="sign" href="research.html"><div><small>Next stop</small><b>Research</b><span>Routing and admission control for LLM serving fleets, from a trace-driven simulator.</span></div><svg viewBox="0 0 96 64" aria-hidden="true"><path d="M6 32h66" stroke="#f7f1e4" stroke-width="10" stroke-linecap="round"/><path d="M52 10l26 22-26 22" fill="none" stroke="#f7f1e4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</section>
+</main>
+<footer class="foot"><span>© 2026 Aditya Kakade. Every photo here is my own, taken on the road, and not licensed for reuse.</span><span><a href="mailto:adityaakakade@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/adityaakakade" target="_blank" rel="noopener">LinkedIn</a> &nbsp; <a href="https://github.com/Adityak1507" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="assets/Aditya_Kakade_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/demo.js"></script>
+</body>
+</html>
