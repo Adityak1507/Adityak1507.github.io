@@ -1,3 +1,7 @@
 ﻿Aditya_Kakade_Resume (3).pdf
 Aditya_Kakade_Resume.docx
 .~lock.*#
+
+# Photos stay out of the repo as plain files. Only the encrypted photos.enc is committed.
+img/
+_site/

@@ -1,0 +1,55 @@
+name: Deploy site
+
+# Builds the site from this repo, unlocks the encrypted photos with the
+# PHOTOS_KEY secret, and publishes the result to GitHub Pages.
+# The photos only exist in the deployed site, never as plain files in the repo.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble site and unlock photos
+        env:
+          PHOTOS_KEY: ${{ secrets.PHOTOS_KEY }}
+        run: |
+          if [ -z "$PHOTOS_KEY" ]; then
+            echo "::error::The PHOTOS_KEY secret is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -r assets _site/
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:PHOTOS_KEY -in photos.enc | tar -xz -C _site
+          test -f _site/img/me-bike-s.webp
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
